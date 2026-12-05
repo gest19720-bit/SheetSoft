@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Create and manage your SheetSoft application projects.">
+  <title>Workspace · SheetSoft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase-config.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="auth-loading">
+  <a class="skip-link" href="#workspace-main">Skip to workspace</a>
+  <div class="auth-loading-screen" id="auth-loading-screen" role="status">Checking your SheetSoft session…</div>
+  <div class="workspace-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="SheetSoft home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>sheetsoft</span></a>
+      <div class="workspace-switcher"><span class="workspace-avatar">P</span><span><b>Personal workspace</b><small>Free workspace</small></span><span class="switcher-arrow">⌄</span></div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Workspace navigation">
+        <a class="side-link is-current" href="#overview" data-view="overview"><span class="nav-icon nav-overview" aria-hidden="true"></span> Overview</a>
+        <a class="side-link" href="#applications" data-view="applications"><span class="nav-icon nav-apps" aria-hidden="true"></span> My applications <span class="nav-count" id="application-count">0</span></a>
+        <a class="side-link" href="#activity" data-view="activity"><span class="nav-icon nav-activity" aria-hidden="true"></span> Recent activity</a>
+      </nav>
+      <div class="sidebar-label sidebar-label-spaced">BUILD</div>
+      <button class="side-link side-button" type="button" data-action="create"><span class="nav-icon nav-create" aria-hidden="true"></span> Create an application</button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-spark">✳</span><p><b>Start with what you have.</b><small>Bring a spreadsheet or an idea.</small></p></div>
+        <button class="side-link side-button settings-link" type="button" data-view="settings"><span class="nav-icon nav-settings" aria-hidden="true"></span> Settings</button>
+        <button class="user-profile sign-out-button" id="sign-out-button" type="button"><span class="user-avatar" id="account-initial">S</span><span><b id="account-name">SheetSoft account</b><small id="account-email">Signed in</small></span><span class="profile-more">↗</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace-main-column">
+      <header class="workspace-header">
+        <button class="mobile-menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span></span><span></span></button>
+        <div class="breadcrumb"><span>Personal workspace</span><i>/</i><b id="breadcrumb-current">Overview</b></div>
+        <div class="header-actions"><span class="local-indicator"><i></i> Saved in this browser</span><button class="button button-small button-dark" type="button" data-action="create"><span class="plus-mark">+</span> New application</button></div>
+      </header>
+
+      <main class="workspace-content" id="workspace-main" tabindex="-1">
+        <div class="notice-bar"><span class="notice-icon">i</span><p><b>Workspace preview</b> You’re signed in. Projects are still saved only in this browser; cloud sync, AI planning, and hosted publishing are not connected yet.</p><button class="notice-close" type="button" aria-label="Dismiss notice">×</button></div>
+
+        <section class="view-panel is-active" id="view-overview" data-panel="overview">
+          <div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Make something useful.</h1><p class="page-subtitle">Bring your spreadsheet, describe an idea, or start with both.</p></div><button class="button button-dark" type="button" data-action="create"><span class="plus-mark">+</span> Create an application</button></div>
+          <div class="welcome-banner"><div class="welcome-copy"><span class="welcome-icon">✳</span><div><h2>What would you like to make?</h2><p>Choose a starting point. You can change your mind as you go.</p></div></div><div class="welcome-actions"><button class="choice-button" type="button" data-action="create" data-source="spreadsheet"><span class="choice-icon sheet-choice" aria-hidden="true"></span><span><b>Use a spreadsheet</b><small>Excel or CSV</small></span><i>↗</i></button><button class="choice-button" type="button" data-action="create" data-source="idea"><span class="choice-icon idea-choice" aria-hidden="true">✳</span><span><b>Describe an idea</b><small>Start from a blank page</small></span><i>↗</i></button></div><div class="welcome-foot"><span>You can combine a file with extra instructions in the next step.</span><span class="welcome-decoration" aria-hidden="true"></span></div></div>
+
+          <div class="section-heading"><div><h2>Recent applications</h2><p>Pick up where you left off.</p></div><button class="subtle-button" type="button" data-view="applications">View all <span>→</span></button></div>
+          <div class="project-grid" id="recent-projects"></div>
+          <div class="empty-state" id="empty-projects"><div class="empty-illustration"><span></span><span></span><span></span><i>+</i></div><h3>Your first project starts here.</h3><p>Create an app from a spreadsheet or an idea. Your projects will show up here when you save them.</p><button class="button button-outline" type="button" data-action="create">Create your first application <span>↗</span></button></div>
+          <div class="quiet-footer"><span>SheetSoft helps turn everyday data and ideas into useful software.</span><a href="index.html">About SheetSoft ↗</a></div>
+        </section>
+
+        <section class="view-panel" id="view-applications" data-panel="applications">
+          <div class="page-heading"><div><p class="eyebrow">YOUR PROJECTS</p><h1>My applications</h1><p class="page-subtitle">Your app ideas and the tools you’re shaping.</p></div><button class="button button-dark" type="button" data-action="create"><span class="plus-mark">+</span> New application</button></div>
+          <div class="list-toolbar"><label class="search-box"><span class="search-symbol" aria-hidden="true"></span><input id="project-search" type="search" placeholder="Search your applications" aria-label="Search your applications"></label><label class="select-label"><span class="visually-hidden">Filter applications</span><select id="project-filter"><option value="all">All projects</option><option value="spreadsheet">From a spreadsheet</option><option value="idea">From an idea</option></select></label></div>
+          <div class="project-grid project-grid-all" id="all-projects"></div>
+          <div class="empty-state compact-empty" id="empty-all-projects"><div class="empty-illustration"><span></span><span></span><span></span><i>+</i></div><h3>No applications yet.</h3><p>Your next useful tool might start with one small idea.</p><button class="button button-outline" type="button" data-action="create">Create an application <span>↗</span></button></div>
+        </section>
+
+        <section class="view-panel" id="view-activity" data-panel="activity">
+          <div class="page-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Recent activity</h1><p class="page-subtitle">A simple timeline of the projects you have worked on.</p></div></div>
+          <div class="activity-list" id="activity-list"></div>
+          <div class="empty-state compact-empty" id="empty-activity"><div class="empty-activity-mark">↺</div><h3>Your activity will appear here.</h3><p>When you create or update an application, you’ll see it in this timeline.</p><button class="button button-outline" type="button" data-action="create">Start a project <span>↗</span></button></div>
+        </section>
+
+        <section class="view-panel" id="view-settings" data-panel="settings">
+          <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Workspace settings</h1><p class="page-subtitle">A few details about this local preview.</p></div></div>
+          <div class="settings-panel"><div class="settings-row"><span class="settings-symbol">◉</span><div><h2>Personal workspace</h2><p>This preview keeps your workspace in your browser’s local storage. It is not synced to an account or another device.</p></div><span class="settings-tag">LOCAL</span></div><div class="settings-row"><span class="settings-symbol">↗</span><div><h2>AI application planning</h2><p>AI planning and conversational edits are not connected yet. Today, uploaded column names and your description are used to prepare a simple starter app.</p></div><span class="settings-tag settings-tag-muted">PLANNED</span></div><div class="settings-row"><span class="settings-symbol">⌂</span><div><h2>Publishing and app users</h2><p>Hosted URLs, sign-in, application roles, and shared access will come with the hosted platform.</p></div><span class="settings-tag settings-tag-muted">PLANNED</span></div><div class="settings-danger"><div><h2>Clear this browser workspace</h2><p>Delete all SheetSoft projects stored in this browser.</p></div><button class="button button-danger" type="button" id="clear-workspace">Clear workspace</button></div></div>
+        </section>
+
+        <section class="view-panel" id="view-create" data-panel="create">
+          <div class="create-heading"><button class="back-link" type="button" data-view="overview"><span>←</span> Back to workspace</button><div class="stepper" aria-label="Creation progress"><span class="stepper-item is-active" data-step-indicator="1"><i>1</i> Start</span><span class="stepper-line"></span><span class="stepper-item" data-step-indicator="2"><i>2</i> Add details</span><span class="stepper-line"></span><span class="stepper-item" data-step-indicator="3"><i>3</i> Review</span></div><div class="create-title"><p class="eyebrow">CREATE AN APPLICATION</p><h1 id="create-title-text">What are we starting with?</h1><p id="create-description">Choose the starting point that feels right. You can add extra instructions in the next step.</p></div></div>
+          <form id="create-form" novalidate>
+            <div class="create-step is-active" data-step="1">
+              <div class="source-choices">
+                <button class="source-choice" type="button" data-source-choice="spreadsheet"><span class="source-illustration source-spreadsheet" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="source-choice-copy"><b>I have a spreadsheet</b><small>Use an Excel or CSV file as your starting point.</small></span><span class="source-choice-arrow">↗</span></button>
+                <button class="source-choice" type="button" data-source-choice="idea"><span class="source-illustration source-idea" aria-hidden="true"><span>✳</span></span><span class="source-choice-copy"><b>I have an idea</b><small>Describe the application you want to create.</small></span><span class="source-choice-arrow">↗</span></button>
+                <button class="source-choice" type="button" data-source-choice="both"><span class="source-illustration source-combined" aria-hidden="true"><i></i><span>+</span><b>✳</b></span><span class="source-choice-copy"><b>I have both</b><small>Combine a spreadsheet with extra instructions.</small></span><span class="source-choice-arrow">↗</span></button>
+              </div>
+              <div class="form-error" id="step-one-error" role="alert"></div>
+              <div class="form-footer"><span>Your spreadsheet stays on this device in this preview.</span><button class="button button-dark" type="button" id="continue-step-one">Continue <span>→</span></button></div>
+            </div>
+
+            <div class="create-step" data-step="2">
+              <div class="details-layout">
+                <div class="details-main">
+                  <div class="field-group file-field" id="file-field"><label for="spreadsheet-file">Your spreadsheet <span class="field-optional">Required for this starting point</span></label><label class="upload-zone" for="spreadsheet-file" id="upload-zone"><input id="spreadsheet-file" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"><span class="upload-icon" aria-hidden="true"><i></i><i></i></span><span class="upload-copy"><b>Choose a spreadsheet to upload</b><small>Excel (.xlsx, .xls) or CSV · up to 2 MB</small></span><span class="button button-outline upload-button">Choose file</span></label><p class="field-hint">Your file is read in this browser for this preview. It is not sent to a server.</p></div>
+                  <div class="field-group"><label for="application-name">What would you like to call it? <span class="field-optional">Required</span></label><input class="text-input" id="application-name" name="application-name" type="text" maxlength="60" placeholder="For example, Little Grove Inventory" required><p class="field-hint">You can rename your application later.</p></div>
+                  <div class="field-group"><label for="application-description">What should this application help you do? <span class="field-optional">Optional</span></label><textarea class="text-input text-area" id="application-description" name="application-description" maxlength="700" rows="4" placeholder="Describe what you need, who will use it, and anything important it should do."></textarea><div class="field-foot"><p class="field-hint">A few details help make your starter app more useful.</p><span class="character-count"><span id="description-length">0</span> / 700</span></div></div>
+                </div>
+                <aside class="details-aside"><span class="aside-spark">✳</span><h2>A useful first draft, built from your starting point.</h2><p>SheetSoft will use your spreadsheet columns or description to create a simple app you can explore and adjust.</p><div class="aside-rule"></div><p class="aside-honesty"><b>For this preview</b> App setup uses simple browser rules. AI planning is not connected yet.</p></aside>
+              </div>
+              <div class="form-error" id="step-two-error" role="alert"></div>
+              <div class="form-footer"><button class="back-link" type="button" data-back-step="1"><span>←</span> Back</button><button class="button button-dark" type="button" id="continue-step-two">Build a starter app <span>→</span></button></div>
+            </div>
+
+            <div class="create-step" data-step="3">
+              <div class="review-layout"><div class="review-main"><div class="review-project-heading"><span class="project-icon large-project-icon" id="review-project-icon"><i></i><i></i><i></i><i></i></span><div><span class="review-kicker">STARTER APP PREVIEW</span><h2 id="review-app-name">Your application</h2></div></div><p class="review-description" id="review-app-description"></p><div class="review-included"><h3>Your starter app will include</h3><div id="review-features"></div></div><div class="data-preview" id="data-preview"><div class="data-preview-heading"><div><h3>Data preview</h3><p id="data-preview-note">Here is a sample of the data found in your file.</p></div><span class="data-row-count" id="data-row-count"></span></div><div class="preview-table-wrap"><table class="preview-table"><thead id="preview-table-head"></thead><tbody id="preview-table-body"></tbody></table></div></div></div><aside class="review-aside"><div class="review-check">✓</div><h3>You stay in control.</h3><p>This is a starter app you can adjust. Your original spreadsheet is not changed.</p><div class="review-privacy"><span>⌑</span><p><b>Saved to this browser</b><small>No account or cloud storage</small></p></div></aside></div>
+              <div class="form-error" id="step-three-error" role="alert"></div>
+              <div class="form-footer"><button class="back-link" type="button" data-back-step="2"><span>←</span> Edit details</button><button class="button button-dark" type="button" id="create-project-button">Create starter app <span>↗</span></button></div>
+            </div>
+          </form>
+        </section>
+
+        <section class="view-panel" id="view-builder" data-panel="builder">
+          <div class="builder-heading"><div><button class="back-link" type="button" data-view="applications"><span>←</span> All applications</button><div class="builder-title-row"><span class="project-icon large-project-icon" id="builder-project-icon"><i></i><i></i><i></i><i></i></span><div><h1 id="builder-app-name">Application</h1><p id="builder-app-status">Starter app · Saved in this browser</p></div></div></div><div class="builder-heading-actions"><button class="button button-outline" type="button" id="rename-project-button">Rename</button><button class="button button-dark" type="button" id="builder-preview-button">Open app preview <span>↗</span></button></div></div>
+          <div class="builder-info-banner"><span class="info-circle">i</span><p>This is a starter app based on your data. AI editing and hosted publishing are not connected in this preview.</p></div>
+          <div class="builder-workspace"><aside class="builder-side"><span class="builder-side-label">APPLICATION</span><button class="builder-nav is-active" type="button" data-builder-tab="overview"><span>▦</span> Overview</button><button class="builder-nav" type="button" data-builder-tab="data"><span>▤</span> Data <i id="builder-record-count">0</i></button><button class="builder-nav" type="button" data-builder-tab="settings"><span>⚙</span> App details</button><div class="builder-side-foot"><span class="runtime-status"><i></i> Running in this browser</span><span>Version 1 · Draft</span></div></aside>
+            <div class="builder-content"><section class="builder-tab is-active" data-builder-panel="overview"><div class="builder-tab-heading"><div><p class="eyebrow">APP OVERVIEW</p><h2>Your starter app is ready.</h2><p id="builder-description"></p></div><button class="button button-outline" type="button" id="builder-data-button">View app data <span>→</span></button></div><div class="runtime-cards" id="runtime-summary"></div><div class="runtime-lower"><div class="runtime-panel runtime-data-panel"><div class="runtime-panel-heading"><div><h3>Your records</h3><p>Manage your app data right here.</p></div><button class="button button-small button-dark" type="button" id="add-record-button"><span class="plus-mark">+</span> Add record</button></div><div class="runtime-table-wrap"><table class="runtime-table"><thead id="runtime-table-head"></thead><tbody id="runtime-table-body"></tbody></table></div><div class="table-foot" id="runtime-table-foot"></div></div></div></section><section class="builder-tab" data-builder-panel="data"><div class="builder-tab-heading"><div><p class="eyebrow">APP DATA</p><h2>Manage your records.</h2><p>Changes you make here are saved in this browser.</p></div><button class="button button-dark" type="button" data-add-record><span class="plus-mark">+</span> Add record</button></div><div class="runtime-panel"><div class="runtime-panel-heading"><div><h3 id="data-table-title">Records</h3><p id="data-table-description">App records created from your starting data.</p></div><label class="search-box data-search"><span class="search-symbol" aria-hidden="true"></span><input id="record-search" type="search" placeholder="Search records" aria-label="Search application records"></label></div><div class="runtime-table-wrap"><table class="runtime-table"><thead id="data-table-head"></thead><tbody id="data-table-body"></tbody></table></div><div class="table-foot" id="data-table-foot"></div></div></section><section class="builder-tab" data-builder-panel="settings"><div class="builder-tab-heading"><div><p class="eyebrow">APP DETAILS</p><h2>About this application.</h2><p>Review how this starter app was created.</p></div></div><div class="runtime-panel details-list" id="application-details"></div><div class="danger-zone"><div><h3>Remove this project</h3><p>This deletes this starter app and its data from the current browser.</p></div><button class="button button-danger" type="button" id="delete-project-button">Delete application</button></div></section></div>
+          </div>
+        </section>
+
+        <section class="view-panel" id="view-preview" data-panel="preview">
+          <div class="preview-page-heading"><button class="back-link" type="button" data-view="builder"><span>←</span> Back to builder</button><div class="preview-live-label"><i></i> LOCAL APP PREVIEW</div></div><div class="public-app" id="public-app"><header class="public-app-header"><a class="public-app-brand" href="#preview" id="public-app-brand"><span class="mini-brand-mark">S</span><b>Application</b></a><span class="preview-owner">Private preview <i>P</i></span></header><div class="public-app-content"><div class="public-app-title"><div><p class="eyebrow">OVERVIEW</p><h1 id="public-app-title">Application</h1><p id="public-app-description"></p></div><button class="button button-dark" type="button" data-add-record><span class="plus-mark">+</span> Add record</button></div><div class="runtime-cards public-runtime-cards" id="public-runtime-summary"></div><div class="runtime-panel public-data-panel"><div class="runtime-panel-heading"><div><h2 id="public-table-title">Records</h2><p>Your application data</p></div><label class="search-box data-search"><span class="search-symbol" aria-hidden="true"></span><input id="public-record-search" type="search" placeholder="Search records" aria-label="Search preview records"></label></div><div class="runtime-table-wrap"><table class="runtime-table"><thead id="public-table-head"></thead><tbody id="public-table-body"></tbody></table></div><div class="table-foot" id="public-table-foot"></div></div><p class="public-preview-disclaimer">This is a private local preview. It is not a published application.</p></div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="record-dialog" id="record-dialog" aria-labelledby="record-dialog-title"><form id="record-form" method="dialog"><div class="dialog-heading"><div><p class="eyebrow">APP DATA</p><h2 id="record-dialog-title">Add a record</h2></div><button class="dialog-close" type="button" aria-label="Close form" data-close-dialog>×</button></div><div id="record-fields"></div><div class="form-error" id="record-form-error" role="alert"></div><div class="dialog-footer"><button class="button button-outline" type="button" data-close-dialog>Cancel</button><button class="button button-dark" type="submit">Save record</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

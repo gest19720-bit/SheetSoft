@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="Turn spreadsheets and ideas into useful web applications with SheetSoft.">
+  <title>SheetSoft — Turn your data into software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="SheetSoft home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span>sheetsoft</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#what-you-can-build">What you can build</a>
+      <a href="#your-app-your-rules">Your app, your rules</a>
+      <a class="nav-signin" href="login.html">Sign in</a>
+      <a class="nav-create-account" href="signup.html">Create account <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="app.html">Open your workspace <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section-wrap" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> From everyday data to everyday software</p>
+        <h1>Your spreadsheet has a <span class="highlight">next life.</span></h1>
+        <p class="hero-lede">Turn the sheets you already use, or the ideas you can’t stop thinking about, into working web applications. No coding experience needed.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="app.html">Create an application <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#how-it-works">Take a quick look <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span> Start with a spreadsheet, an idea, or both</div>
+      </div>
+
+      <div class="hero-art reveal" aria-label="Illustration of a spreadsheet becoming an inventory application">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="spreadsheet-window">
+          <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>stock-list.xlsx</span><span class="file-type">XLSX</span></div>
+          <div class="sheet-tabs"><span class="sheet-tab-active">Products</span><span>Suppliers</span><span>Orders</span></div>
+          <div class="sheet-grid" aria-hidden="true">
+            <div class="grid-head"><span>Product</span><span>Category</span><span>In stock</span></div>
+            <div><span><b class="mini-product product-leaf">L</b> Ceramic planter</span><span>Home</span><span class="stock-good">24</span></div>
+            <div><span><b class="mini-product product-sun">S</b> Desk lamp</span><span>Lighting</span><span class="stock-low">6</span></div>
+            <div><span><b class="mini-product product-blue">N</b> Notebook set</span><span>Stationery</span><span class="stock-good">48</span></div>
+            <div><span><b class="mini-product product-peach">M</b> Market tote</span><span>Accessories</span><span class="stock-low">3</span></div>
+          </div>
+          <div class="sheet-foot"><span class="sheet-plus">+</span> Add a row <span class="sheet-row-count">24 rows</span></div>
+        </div>
+        <div class="transform-arrow" aria-hidden="true"><span>✳</span><i></i><i></i><i></i><b>↗</b></div>
+        <div class="app-window">
+          <div class="app-topbar"><span class="app-brand-dot"></span><b>Little Grove</b><span class="app-top-spacer"></span><span class="avatar-stack"><i>J</i><i>M</i></span><span class="avatar-main">A</span></div>
+          <div class="app-layout">
+            <div class="app-sidebar"><div class="side-active"><span>▦</span> Overview</div><div><span>▤</span> Products</div><div><span>♧</span> Suppliers</div><div><span>↗</span> Reports</div><div class="side-bottom"><span>⚙</span> Settings</div></div>
+            <div class="app-content">
+              <div class="app-heading"><div><small>MONDAY, OCTOBER 14</small><h3>Good morning, Alex</h3></div><button type="button" tabindex="-1">+ Add product</button></div>
+              <div class="summary-strip"><div><small>Products</small><b>24</b><span>in your catalog</span></div><div><small>Low stock</small><b class="red-number">2</b><span>need a restock</span></div></div>
+              <div class="table-heading"><b>Stock to watch</b><span>View all <i aria-hidden="true">→</i></span></div>
+              <div class="app-row"><span><i class="row-swatch swatch-sun"></i> Desk lamp</span><span>Lighting</span><b class="stock-pill warning-pill">6 left</b></div>
+              <div class="app-row"><span><i class="row-swatch swatch-peach"></i> Market tote</span><span>Accessories</span><b class="stock-pill warning-pill">3 left</b></div>
+            </div>
+          </div>
+          <div class="app-powered"><span class="mini-brand-mark">S</span> A working app, shaped around your data</div>
+        </div>
+        <div class="floating-note note-ai"><span class="ai-spark">✳</span><span><b>Made to fit</b><small>Your workflow, your way</small></span></div>
+        <div class="floating-note note-alert"><span class="alert-mark">!</span><span><b>Stock running low</b><small>A useful nudge, right on time</small></span></div>
+        <p class="art-caption"><span></span> An illustrative SheetSoft preview</p>
+      </div>
+      <div class="hero-bottom"><span>Useful software starts with what you already know</span><span class="bottom-line"></span><span>For people who have a better way in mind</span></div>
+    </section>
+
+    <section class="manifesto section-wrap" id="how-it-works">
+      <div class="section-intro reveal">
+        <p class="eyebrow">A more useful way to begin</p>
+        <h2>Start with what you have.<br><span>Make what you need.</span></h2>
+      </div>
+      <div class="manifesto-copy reveal">
+        <p>That spreadsheet you keep updating by hand? The app idea you’ve been explaining to everyone? Either one can be the beginning of real, usable software.</p>
+        <p>SheetSoft helps you make sense of the details, shape an application around them, and keep improving it as your needs grow.</p>
+        <a class="inline-link" href="#get-started">See the three steps <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="workflow section-wrap" aria-labelledby="workflow-title">
+      <div class="workflow-heading reveal"><div><p class="eyebrow">From first thought to first use</p><h2 id="workflow-title">A clear path from <span>there to here.</span></h2></div><p>AI does the technical heavy lifting. You stay in charge of what gets made.</p></div>
+      <div class="workflow-steps">
+        <article class="workflow-step reveal">
+          <div class="step-number">A <span>—</span> Begin anywhere</div>
+          <div class="step-visual step-input-visual"><div class="input-card input-sheet"><span class="input-symbol">▤</span><div><b>Your spreadsheet</b><small>Excel or CSV</small></div><span class="input-file-chip">.XLSX</span></div><div class="input-or">or</div><div class="input-card input-idea"><span class="input-symbol">✳</span><div><b>Your idea</b><small>Describe what you need</small></div><span class="input-cursor"></span></div><div class="input-both">You can combine both, too <span aria-hidden="true">↗</span></div></div>
+          <h3>Bring your data or describe your idea</h3><p>Start with an Excel or CSV file, explain the app you have in mind, or give SheetSoft both pieces of the puzzle.</p>
+        </article>
+        <article class="workflow-step reveal">
+          <div class="step-number">B <span>—</span> Make sense of it</div>
+          <div class="step-visual step-plan-visual"><div class="plan-header"><span class="plan-spark">✳</span><span>Here’s a plan to review</span><span class="plan-edit">Edit</span></div><div class="plan-line"><i>✓</i><span><b>Products</b><small>Catalog, categories, stock</small></span><span class="plan-count">3 pages</span></div><div class="plan-line"><i>✓</i><span><b>Suppliers</b><small>Contacts and relationships</small></span><span class="plan-count">2 pages</span></div><div class="plan-line"><i>✓</i><span><b>Stock alerts</b><small>Rules you can adjust</small></span><span class="plan-count">1 workflow</span></div><div class="plan-approve">Looks right <span aria-hidden="true">→</span></div></div>
+          <h3>Review the plan before it’s built</h3><p>SheetSoft suggests the pages, data, and features that fit. You can correct its interpretation before generation begins.</p>
+        </article>
+        <article class="workflow-step reveal">
+          <div class="step-number">C <span>—</span> Make it yours</div>
+          <div class="step-visual step-build-visual"><div class="build-toolbar"><span class="build-dot"></span><span>Inventory app</span><span class="build-preview">Preview</span><span class="build-publish">Publish ↗</span></div><div class="build-body"><div class="build-nav"><i></i><i></i><i></i><i></i></div><div class="build-canvas"><div class="build-card build-card-wide"><small>PRODUCTS IN CATALOG</small><b>24</b><span>All products <i>→</i></span></div><div class="build-card build-card-chart"><small>MONTHLY MOVEMENT</small><div class="bar-chart"><i style="--bar: 34%"></i><i style="--bar: 58%"></i><i style="--bar: 46%"></i><i style="--bar: 78%"></i><i style="--bar: 62%"></i><i style="--bar: 92%"></i><i style="--bar: 70%"></i></div></div><div class="build-chat"><span>✳</span><p>“Add a search box to the products page.”</p><i>↑</i></div></div></div><div class="build-bottom"><span><i></i> Ready to preview</span><span>Version 1 <b>↶</b></span></div></div>
+          <h3>Build, refine, and publish</h3><p>Try your app, make changes by chatting or editing visually, and publish it with its own URL when it’s ready.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="possibilities" id="what-you-can-build">
+      <div class="section-wrap possibilities-inner">
+        <div class="possibility-copy reveal"><p class="eyebrow">A few places to start</p><h2>Less work around the spreadsheet.<br><span>More room for the work itself.</span></h2><p>Build the everyday tools you wish you already had. Start small, then add the features your work calls for.</p><a class="button button-dark" href="#get-started">Explore the workflow <span aria-hidden="true">↗</span></a></div>
+        <div class="possibility-list reveal">
+          <div class="possibility-row"><span class="possibility-icon icon-green">▦</span><div><h3>Keep track of what you have</h3><p>Inventory, supplies, personal collections</p></div><span class="row-arrow">↗</span></div>
+          <div class="possibility-row"><span class="possibility-icon icon-yellow">⌂</span><div><h3>Bring people and records together</h3><p>Customers, students, members, employees</p></div><span class="row-arrow">↗</span></div>
+          <div class="possibility-row"><span class="possibility-icon icon-lilac">◷</span><div><h3>Keep the moving parts moving</h3><p>Orders, projects, attendance, events</p></div><span class="row-arrow">↗</span></div>
+          <div class="possibility-row"><span class="possibility-icon icon-peach">↗</span><div><h3>See the shape of your work</h3><p>Reports, dashboards, and useful alerts</p></div><span class="row-arrow">↗</span></div>
+          <div class="possibility-row"><span class="possibility-icon icon-blue">✳</span><div><h3>Or start with an idea of your own</h3><p>Personal tools, business apps, and more</p></div><span class="row-arrow">↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="builder-section section-wrap">
+      <div class="builder-visual reveal">
+        <div class="builder-browser"><div class="builder-chrome"><div class="window-dots"><i></i><i></i><i></i></div><span>Inventory · Builder</span><span class="preview-status"><i></i> Preview</span></div><div class="builder-screen"><div class="builder-sidebar"><b><span class="mini-brand-mark">S</span> Inventory</b><span class="builder-nav-active">▦ &nbsp; Overview</span><span>▤ &nbsp; Products</span><span>♧ &nbsp; Suppliers</span><span>↗ &nbsp; Reports</span><div class="sidebar-end">⚙ &nbsp; Settings</div></div><div class="builder-main"><div class="builder-title"><div><small>OVERVIEW</small><b>Your inventory</b></div><button type="button" tabindex="-1">+ Add product</button></div><div class="builder-metrics"><div><small>Total products</small><b>24</b><span>Across 4 categories</span></div><div><small>Needs a restock</small><b class="builder-alert-number">2</b><span>Below your set level</span></div><div><small>Recently updated</small><b>Today</b><span>3 items changed</span></div></div><div class="builder-detail"><div class="builder-chart"><div class="detail-title"><b>Stock movement</b><span>This month⌄</span></div><div class="chart-bars"><i style="--bar:48%"></i><i style="--bar:68%"></i><i style="--bar:52%"></i><i style="--bar:81%"></i><i style="--bar:61%"></i><i style="--bar:92%"></i><i style="--bar:73%"></i><i style="--bar:99%"></i><i style="--bar:76%"></i></div><div class="chart-labels"><span>Wk 1</span><span>Wk 2</span><span>Wk 3</span><span>Wk 4</span></div></div><div class="builder-alert-card"><b>Worth a look</b><span><i class="alert-dot"></i> Desk lamp <small>6 in stock</small></span><span><i class="alert-dot peach-dot"></i> Market tote <small>3 in stock</small></span><a href="#your-app-your-rules">See all products →</a></div></div></div></div><div class="builder-editor-strip"><span><b>✳</b> “Add a supplier contact to each product.”</span><span class="editor-send">↑</span></div></div>
+        <div class="builder-sticky"><span class="sticky-star">✳</span><span><b>Ask for a change</b><small>“Add a search box to Products.”</small></span><span class="sticky-arrow">↗</span></div>
+      </div>
+      <div class="builder-copy reveal"><p class="eyebrow">A builder you can actually use</p><h2>A working app.<br><span>And a way to keep shaping it.</span></h2><p>See your app as it takes shape. Ask SheetSoft to make a change in plain language, or adjust the layout, text, colors, tables, and forms in the visual editor.</p><div class="builder-benefits"><div><span>01</span><p><b>Try it before it goes live</b><small>Preview changes as you make them.</small></p></div><div><span>02</span><p><b>Keep the versions that matter</b><small>Review changes and restore an earlier version.</small></p></div><div><span>03</span><p><b>Grow into what’s next</b><small>Add pages, people, permissions, and workflows over time.</small></p></div></div></div>
+    </section>
+
+    <section class="principles" id="your-app-your-rules">
+      <div class="section-wrap principles-inner"><div class="principles-heading reveal"><p class="eyebrow">Your app belongs to your workflow</p><h2>Useful software.<br><span>With you in charge.</span></h2><p>Generated apps should be useful, understandable, and yours to shape. SheetSoft is designed to keep your app and data within clear boundaries.</p></div><div class="principle-lines reveal"><article><span class="principle-symbol">◎</span><div><h3>Review before you build</h3><p>See the proposed pages and data structure. Correct the plan before the app is generated.</p></div><span class="principle-index">01</span></article><article><span class="principle-symbol">⌑</span><div><h3>Keep access app-specific</h3><p>Give app administrators, editors, and users only the access intended for that application.</p></div><span class="principle-index">02</span></article><article><span class="principle-symbol">⤺</span><div><h3>Make changes with a way back</h3><p>Review versions, restore earlier work, and confirm important changes before they happen.</p></div><span class="principle-index">03</span></article><article><span class="principle-symbol">◈</span><div><h3>Keep applications in their own lanes</h3><p>Each app has its own data boundaries. Generated definitions are checked before the runtime uses them.</p></div><span class="principle-index">04</span></article></div></div>
+      <div class="principles-foot section-wrap"><span>Designed around clear permissions, private files, and validated app definitions.</span><span>More control as your needs grow <b aria-hidden="true">↗</b></span></div>
+    </section>
+
+    <section class="future section-wrap">
+      <div class="future-copy reveal"><p class="eyebrow">Start with the useful part</p><h2>First, make the thing<br><span>you actually need.</span></h2><p>SheetSoft starts with spreadsheets, app ideas, and a working place to turn them into software. The foundation is designed to grow into deeper integrations and more advanced tools over time.</p><a class="inline-link" href="#get-started">See where to begin <span aria-hidden="true">↘</span></a></div>
+      <div class="future-map reveal" aria-label="Illustration of SheetSoft growing from a starting point into connected tools"><div class="map-start"><span>YOU ARE HERE</span><b>Spreadsheet<br>or idea</b><i>✳</i></div><div class="map-path"><i></i><i></i><i></i><i></i><i></i></div><div class="map-branches"><div class="map-node node-app"><span>NOW</span><b>Working apps</b><small>Build · preview · publish</small></div><div class="map-node"><span>AS YOU GROW</span><b>Connect your tools</b><small>Integrations · workflows</small></div><div class="map-node"><span>WHEN YOU’RE READY</span><b>Go further</b><small>Custom domains · collaboration</small></div></div><div class="map-caption">An expanding toolkit, starting with the essentials</div></div>
+    </section>
+
+    <section class="closing section-wrap" id="get-started">
+      <div class="closing-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="eyebrow">Your data has more potential</p>
+      <h2>Ready to see what<br>it could become?</h2>
+      <p>Start with the spreadsheet you already have, or the idea you’re ready to make real.</p>
+      <div class="closing-actions"><a href="app.html" class="button button-light">Create an application <span aria-hidden="true">↗</span></a><a href="#top" class="closing-text-link">Back to the beginning ↑</a></div>
+      <div class="closing-decoration decoration-one"></div><div class="closing-decoration decoration-two"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span>sheetsoft</span></a><p>Your data has more potential. Turn it into software.</p><span class="footer-note">An idea in the making.</span><a class="footer-top" href="#top">Back to top ↑</a></footer>
+</body>
+</html>
